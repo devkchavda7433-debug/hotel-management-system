@@ -1,0 +1,30 @@
+# Docker build context exclusions - keep the image lean and avoid copying
+# environment-specific / platform-specific artifacts into the Linux image.
+
+.env
+.env.backup
+.env.production
+vendor/
+node_modules/
+public/build/
+public/hot
+public/fonts-manifest.dev.json
+public/storage/
+storage/*.key
+storage/pail/
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+tests/
+.phpunit.cache
+.phpunit.result.cache
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+Thumbs.db
+.DS_Store
+.git/
+.github/
+.gitignore
+docker-compose*
+README.md
