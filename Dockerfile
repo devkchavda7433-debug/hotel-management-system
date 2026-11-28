@@ -21,15 +21,18 @@ COPY composer.json composer.lock ./
 ENV COMPOSER_ALLOW_SUPERUSER=1
 RUN composer install --optimize-autoloader --no-dev --no-interaction --no-plugins --no-scripts --ignore-platform-req=php
 
-# Install Node dependencies and build frontend assets (vite -> public/build)
+# Install Node dependencies (package files only, for layer caching)
 COPY package.json package-lock.json* ./
-RUN npm install --ignore-scripts && npm run build
+RUN npm install --ignore-scripts
 
 # Copy application code (excluding vendor/node_modules/.env via .dockerignore)
 COPY . /var/www
 
 # Regenerate autoloader with the full application code present
 RUN composer dump-autoload --optimize --no-dev --no-interaction --ignore-platform-req=php
+
+# Build frontend assets (vite -> public/build), now that resources/ is present
+RUN npm run build
 
 # Provide a base .env (Render dashboard env vars override these at runtime)
 RUN cp .env.example .env
